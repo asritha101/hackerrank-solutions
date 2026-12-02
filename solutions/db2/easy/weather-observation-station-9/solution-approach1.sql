@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-02, 12:51 p.m.
+-- Technique   negated-pattern-matching
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query filters the city column by excluding rows where the first character matches any of the five specified vowel patterns using the distinct keyword to ensure uniqueness.
+-- Interview   Before: "How do you filter strings starting with specific characters?" After: "Use the NOT LIKE operator with wildcard patterns to exclude vowels. This approach runs in O(N) time complexity, where N is the number of rows in the station table, while ensuring unique results via the DISTINCT clause."
+-- Pitfalls    (1) Failing to include the DISTINCT keyword results in duplicate city names, violating the problem requirement.  (2) Forgetting to account for both uppercase and lowercase vowels if the database collation is case-sensitive.  (3) Using an incorrect wildcard placement that filters based on the entire string rather than just the starting character.
 -- ──────────────────────────────────────────────────
 
 
