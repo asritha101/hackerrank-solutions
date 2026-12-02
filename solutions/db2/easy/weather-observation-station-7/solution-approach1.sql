@@ -7,12 +7,6 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-02, 12:42 p.m.
--- Technique   distinct-pattern-matching
--- Time        O(N)
--- Space       O(N)
--- Insight     The query filters unique city names by checking if the final character matches any of the five specified vowels using the SQL LIKE operator.
--- Interview   Before: "How would you extract unique city names ending in vowels?" After: "I use the DISTINCT keyword to remove duplicates and a series of OR conditions with the LIKE operator to match the last character, resulting in O(N) time complexity."
--- Pitfalls    (1) Failing to use the DISTINCT keyword results in duplicate city names, violating the problem requirement.  (2) Omitting one of the five vowels in the OR conditions leads to incomplete result sets.  (3) Using incorrect wildcard placement, such as 'a%', would match cities starting with the vowel instead of ending with it.
 -- ──────────────────────────────────────────────────
 
 
