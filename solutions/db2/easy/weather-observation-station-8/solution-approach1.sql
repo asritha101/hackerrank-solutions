@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-02, 12:48 p.m.
+-- Technique   pattern-matching-distinct-filter
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query filters city names by checking if the first and last characters belong to the set of vowels using SQL pattern matching and removes duplicates with the distinct keyword.
+-- Interview   Before: "How would you filter strings based on specific start and end characters?" After: "I used the LIKE operator with wildcards to match vowels at both boundaries. This approach runs in O(N) time, where N is the number of rows, and ensures unique results using DISTINCT."
+-- Pitfalls    (1) Failing to use the DISTINCT keyword results in duplicate city names, which violates the problem requirement.  (2) Using incorrect wildcard placement in the LIKE operator fails to capture the required start or end character constraints.
 -- ──────────────────────────────────────────────────
 
 
