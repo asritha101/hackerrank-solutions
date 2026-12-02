@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-02, 01:04 p.m.
+-- Technique   negated-pattern-matching
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query filters unique city names by excluding those starting or ending with any vowel using a series of negated pattern matching conditions.
+-- Interview   Before: "How do I filter strings based on multiple character constraints?" After: "Use the NOT LIKE operator with wildcard patterns to exclude specific prefixes and suffixes. This approach runs in O(N) time, where N is the number of rows in the table, ensuring all duplicates are removed via DISTINCT."
+-- Pitfalls    (1) Failing to include both uppercase and lowercase vowel patterns in the NOT LIKE clauses.  (2) Forgetting the DISTINCT keyword, which is required to prevent duplicate city names in the output.  (3) Misinterpreting the requirement to exclude both start and end vowels as an OR condition instead of an AND condition.
 -- ──────────────────────────────────────────────────
 
 
