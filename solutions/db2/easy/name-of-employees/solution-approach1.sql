@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-04, 05:38 p.m.
+-- Technique   simple-select-order-by
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query retrieves the name column from the Employee table and sorts the resulting set in ascending lexicographical order.
+-- Interview   Before: "How would you list all employee names alphabetically?" After: "I would use a SELECT statement with an ORDER BY clause on the name column, which results in O(N log N) time complexity due to the sorting requirement."
+-- Pitfalls    (1) Failing to specify the ASC keyword or omitting the ORDER BY clause results in non-deterministic or default ordering.  (2) Assuming the database is case-insensitive without verifying the collation settings for the name column.
 -- ──────────────────────────────────────────────────
 
 
