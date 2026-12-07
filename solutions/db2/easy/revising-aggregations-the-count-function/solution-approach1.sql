@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-07, 01:59 p.m.
+-- Technique   aggregate-count-filter
+-- Time        O(N)
+-- Space       O(1)
+-- Insight     The query filters the dataset by the population threshold before applying the count aggregate function to the remaining rows.
+-- Interview   Before: "How would you count specific rows based on a condition?" After: "I use the COUNT function combined with a WHERE clause to filter the population, resulting in O(N) time complexity where N is the number of rows in the table."
+-- Pitfalls    (1) Using COUNT(*) instead of COUNT(id) may include rows with null identifiers if the schema allows them.  (2) Failing to include the strict inequality operator > 100000 as specified in the problem statement.
 -- ──────────────────────────────────────────────────
 
 
