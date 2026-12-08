@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-08, 01:52 p.m.
+-- Technique   case-when-conditional-logic
+-- Time        O(N)
+-- Space       O(1)
+-- Insight     The query evaluates triangle validity using the triangle inequality theorem before checking side equality conditions in a specific hierarchical order.
+-- Interview   Before: "How would you classify these triangles?" After: "I would use a CASE statement to first validate the triangle inequality theorem (A+B>C) in O(N) time, ensuring invalid inputs are caught before checking for Equilateral, Isosceles, or Scalene properties."
+-- Pitfalls    (1) Failing to check the triangle inequality theorem first results in incorrect classifications for invalid side lengths.  (2) Ordering the CASE conditions incorrectly, such as checking for Isosceles before Equilateral, causes Equilateral triangles to be mislabeled as Isosceles.
 -- ──────────────────────────────────────────────────
 
 
