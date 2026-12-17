@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-17, 03:21 p.m.
+-- Technique   self-join-group-by-having
+-- Time        O(N^2)
+-- Space       O(N)
+-- Insight     The query identifies symmetric pairs by joining the table with itself and filtering for the condition X1 <= Y1, while using a group-by clause to distinguish between distinct pairs and identical pairs that appear twice.
+-- Interview   Before: 'How do you handle the case where X equals Y?' After: 'I use a HAVING clause with count(*) > 1 to ensure that identical pairs like (20, 20) are only included if they appear at least twice in the table, resulting in O(N^2) time complexity.'
+-- Pitfalls    (1) Failing to account for identical pairs (X=Y) which require a count greater than one to be considered symmetric.  (2) Omitting the X1 <= Y1 condition, which leads to duplicate output rows for every symmetric pair.  (3) Using a simple join without the group-by having clause, which incorrectly includes single instances of X=Y pairs.
 -- ──────────────────────────────────────────────────
 
 /*
