@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-17, 02:37 p.m.
+-- Technique   correlated-subquery-filtering
+-- Time        O(N^2)
+-- Space       O(N)
+-- Insight     The query identifies the minimum cost for each unique combination of power and age by using a correlated subquery to filter rows against the global minimum for that specific group.
+-- Interview   Before: "How do I find the cheapest wand for every power and age group?" After: "I use a correlated subquery to match each wand's cost against the minimum cost for its specific power and age, resulting in O(N^2) complexity, which is acceptable given the constraints."
+-- Pitfalls    (1) Failing to filter by is_evil = 0 in both the main query and the subquery.  (2) Incorrectly grouping by only one attribute instead of both power and age.  (3) Using an aggregate function without a proper correlated filter, which would return incorrect minimums for the specific power-age pairs.
 -- ──────────────────────────────────────────────────
 
 /*
