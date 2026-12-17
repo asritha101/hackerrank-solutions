@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-17, 03:24 p.m.
+-- Technique   multi-table-left-join-aggregation
+-- Time        O(N log N) due to sorting and grouping
+-- Space       O(N) where N is the number of records i…
+-- Insight     The query aggregates statistics across multiple joined tables and filters out contests where all four sum metrics are zero using a HAVING clause.
+-- Interview   Before: "How do I handle missing stats for contests?" After: "Use LEFT JOINs to preserve all contests, then aggregate with COALESCE to treat nulls as zero. The O(N log N) complexity ensures efficient grouping and sorting, while the HAVING clause correctly excludes contests with zero total activity across all metrics."
+-- Pitfalls    (1) Failing to use COALESCE on aggregated sums results in null values instead of zero for contests with no associated stats.  (2) Incorrectly filtering in the WHERE clause instead of the HAVING clause removes contests before aggregation is complete.  (3) Grouping by insufficient columns causes incorrect aggregation results for contests sharing the same ID but different metadata.
 -- ──────────────────────────────────────────────────
 
 /*
