@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-17, 02:34 p.m.
+-- Technique   multi-table-join-aggregation
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query identifies hackers with multiple full-score submissions by joining four tables and filtering groups where the count of distinct challenge IDs exceeds one.
+-- Interview   Before: "How would you find top performers across multiple tables?" After: "I join Hackers, Submissions, Challenges, and Difficulty, then filter by matching scores. Using GROUP BY and HAVING COUNT(DISTINCT challenge_id) > 1 ensures we only count unique full-score challenges, achieving O(N log N) complexity due to sorting."
+-- Pitfalls    (1) Failing to use DISTINCT in the COUNT function, which would incorrectly count multiple full-score submissions for the same challenge.  (2) Forgetting to join the Difficulty table, which is required to determine the maximum score for each challenge level.  (3) Incorrectly grouping by only hacker_id, which may cause issues in some SQL modes if the name column is not included in the GROUP BY clause.
 -- ──────────────────────────────────────────────────
 
 /*
