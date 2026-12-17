@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-12-17, 02:59 p.m.
+-- Technique   recursive-cte-correlated-subquery
+-- Time        O(D * H * S)
+-- Space       O(D + S)
+-- Insight     The query identifies hackers who submitted on every day from the start date to the current date by comparing the count of distinct submission dates to the elapsed contest duration.
+-- Interview   Before: "How do I track cumulative participation?" After: "Use a correlated subquery to count distinct submission dates per hacker up to the current day, ensuring it matches the day index. This approach runs in O(D * H * S) time, where D is contest days, H is hackers, and S is submissions."
+-- Pitfalls    (1) Failing to account for the cumulative requirement where a hacker must have submitted on every single day from March 01 up to the current date.  (2) Incorrectly handling ties for the maximum number of submissions by failing to sort by hacker_id ascending as required by the problem statement.  (3) Miscalculating the date range in the DATEDIFF function, which must include the current day to correctly validate the continuous submission streak.
 -- ──────────────────────────────────────────────────
 
 /*
